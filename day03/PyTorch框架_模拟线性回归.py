@@ -73,6 +73,19 @@ def train(x,y,coef):
     print(f'{epoch}轮的平均损失分别为：{loss_list[-1]}')
     print(f'模型参数,权重: {model.weight}, 偏置: {model.bias}')
     #8.绘制损失曲线
+    plt.figure(figsize=(8, 4))
+    plt.scatter(x.numpy(), y.numpy(), s=12, alpha=0.6, label='样本数据(含噪声)')
+
+    x_line = torch.linspace(x.min(), x.max(), 100).reshape(-1, 1)
+    with torch.no_grad():
+        y_line = model(x_line)
+
+    plt.plot(x_line.numpy(), y_line.numpy(), 'r-', lw=2, label='模型拟合')
+    plt.plot(x_line.numpy(),
+             (coef.item() * x_line + 14.5).numpy(),
+             'g--', lw=2, label='真实 y = w*x + 14.5')
+    plt.legend()
+    plt.show()
 
 #3.测试
 if __name__ == '__main__':
